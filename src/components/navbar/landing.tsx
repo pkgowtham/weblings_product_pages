@@ -691,6 +691,17 @@ const Navbar = () => {
 
             <li className={classes.NavBarItem}>
               <Link
+                href="/download"
+                className={`${classes.NavBarLink} ${currentPath === "/download" || currentPath.startsWith("/download/") ? classes.ActiveLink : ""
+                  }`}
+                onClick={() => setIsDropDownOpen(false)}
+              >
+                Download
+              </Link>
+            </li>
+
+            <li className={classes.NavBarItem}>
+              <Link
                 href="/contact"
                 className={`${classes.NavBarLink} ${currentPath === "/contact" || currentPath === "/workSuite/contact" ? classes.ActiveLink : ""
                   }`}
@@ -772,6 +783,16 @@ const Navbar = () => {
               onClick={() => setIsMenuOpen(false)}
             >
               Pricing
+            </Link>
+          </div>
+
+          <div className={classes.MobileNavItem}>
+            <Link
+              href="/download"
+              className={classes.MobileNavLink}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Download
             </Link>
           </div>
 

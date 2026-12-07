@@ -60,6 +60,7 @@ const Footer: React.FC<FooterProps> = ({ iconColor, brandColor, className }): Re
         features: [
           { label: "Docs", path: "/docs" },
           { label: "Pricing", path: "/price" },
+          { label: "Download", path: "/download" },
           { label: "About", path: "/about" },
           { label: "Contact", path: "/contact" },
         ],
