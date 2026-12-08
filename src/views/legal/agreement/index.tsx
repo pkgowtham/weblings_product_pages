@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useStyles } from './style';
 import {
@@ -11,6 +11,9 @@ import {
 } from '../../../assets/icons_component';
 import { getSrc } from '../../../utils/getSrc';
 import gowthamPhoto from '../../../assets/images/about/gowtham_founder.jpg';
+import BookSlotModal from './BookSlotModal';
+import { SlotBooking, formatDisplayDate } from './slotUtils';
+import StatusModal from '../../../components/statusModal';
 
 // Target URL for redirect after agreeing
 const REDIRECT_URL = 'https://org.weblings.dev';
@@ -33,6 +36,8 @@ const starsData = [
 
 const AgreementView: React.FC = () => {
   const classes = useStyles();
+  const [isBookSlotOpen, setIsBookSlotOpen] = useState(false);
+  const [bookedConfirmation, setBookedConfirmation] = useState<SlotBooking | null>(null);
 
   const handleAgree = () => {
     window.location.href = REDIRECT_URL;
@@ -212,8 +217,76 @@ const AgreementView: React.FC = () => {
           <p className={classes.pageActionNote}>
             By proceeding, you acknowledge our beta guarantees and data privacy standards.
           </p>
+
+          {/* Clarification Call Card */}
+          <div className={classes.clarificationCard}>
+            <div className={classes.clarificationTextWrap}>
+              <span className={classes.clarificationBadge}>1-on-1 Clarification Call</span>
+              <h3 className={classes.clarificationTitle}>
+                Have doubts or need more details before proceeding?
+              </h3>
+              <p className={classes.clarificationDesc}>
+                Book a free 15-minute slot with our team to clarify any questions about data
+                privacy, isolated databases, migration, or onboarding before setting up your
+                account.
+              </p>
+            </div>
+
+            <div className={classes.clarificationActionWrap}>
+              <button
+                type="button"
+                id="book-your-slot-btn"
+                className={classes.bookSlotButton}
+                onClick={() => setIsBookSlotOpen(true)}
+              >
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>Book Your Slot</span>
+              </button>
+              <span className={classes.clarificationMeta}>15-min call • Mon–Fri</span>
+            </div>
+          </div>
         </div>
       </main>
+
+      <BookSlotModal
+        isOpen={isBookSlotOpen}
+        onClose={() => setIsBookSlotOpen(false)}
+        onBooked={(booking) => setBookedConfirmation(booking)}
+      />
+
+      <StatusModal
+        isOpen={Boolean(bookedConfirmation)}
+        type="success"
+        badge="SLOT BOOKED"
+        title="Your Slot Has Been Booked!"
+        message={
+          bookedConfirmation ? (
+            <>
+              Thanks <strong>{bookedConfirmation.name}</strong>! Your 15-minute slot on{" "}
+              <strong>{formatDisplayDate(bookedConfirmation.date)}</strong> at{" "}
+              <strong>{bookedConfirmation.slotLabel}</strong> is confirmed. Please connect with us
+              at the scheduled time using the provided meeting link.
+            </>
+          ) : null
+        }
+        primaryBtnText="Done"
+        onClose={() => setBookedConfirmation(null)}
+      />
     </div>
   );
 };

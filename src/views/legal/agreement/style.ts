@@ -369,6 +369,115 @@ export const useStyles = createUseStyles((theme: Theme) => ({
     },
   },
 
+  bookSlotButton: {
+    flexShrink: 0,
+    padding: "13px 26px",
+    fontSize: "0.94rem",
+    fontWeight: 700,
+    color: theme.light.brand.surface.darker || "#004B82",
+    backgroundColor: "#FFFFFF",
+    borderRadius: "12px",
+    border: `1.5px solid ${theme.light.brand.border.medium || "#7CC0FA"}`,
+    cursor: "pointer",
+    whiteSpace: "nowrap",
+    boxShadow: "0 6px 18px rgba(0, 114, 196, 0.12)",
+    transition: "all 0.25s ease-in-out",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "9px",
+    justifyContent: "center",
+    lineHeight: 1,
+    fontFamily: "'Open Sans', sans-serif",
+    "&:hover": {
+      backgroundColor: theme.light.brand.surface.lighter || "#EBF4FD",
+      borderColor: theme.light.brand.surface.medium || "#0072C4",
+      color: theme.light.brand.surface.darker || "#00325A",
+      transform: "translateY(-2px)",
+      boxShadow: "0 10px 24px rgba(0, 114, 196, 0.2)",
+    },
+    "@media (max-width: 680px)": {
+      width: "100%",
+      padding: "14px 20px",
+    },
+  },
+
+  clarificationCard: {
+    width: "100%",
+    maxWidth: "760px",
+    marginTop: "14px",
+    padding: "20px 24px",
+    borderRadius: "16px",
+    backgroundColor: "rgba(255, 255, 255, 0.85)",
+    border: `1px solid ${theme.light.brand.border.light || "#B0D6FF"}`,
+    boxShadow: "0 8px 24px rgba(0, 114, 196, 0.06)",
+    display: "flex",
+    flexDirection: "row" as const,
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "20px",
+    boxSizing: "border-box" as const,
+    "@media (max-width: 680px)": {
+      flexDirection: "column" as const,
+      alignItems: "stretch",
+      padding: "18px",
+      gap: "16px",
+    },
+  },
+
+  clarificationTextWrap: {
+    flex: 1,
+    minWidth: 0,
+    textAlign: "left" as const,
+  },
+
+  clarificationBadge: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    padding: "3px 10px",
+    borderRadius: "999px",
+    backgroundColor: "#EBF4FD",
+    color: theme.light.brand.surface.medium || "#0072C4",
+    fontSize: "0.7rem",
+    fontWeight: 800,
+    letterSpacing: "0.06em",
+    textTransform: "uppercase" as const,
+    marginBottom: "8px",
+  },
+
+  clarificationTitle: {
+    margin: "0 0 5px",
+    fontSize: "1rem",
+    fontWeight: 800,
+    color: theme.light.brand.surface.darker || "#00325A",
+    lineHeight: 1.35,
+  },
+
+  clarificationDesc: {
+    margin: 0,
+    fontSize: "0.86rem",
+    color: theme.light.neutral.onSurface.medium || "#4A607A",
+    lineHeight: 1.6,
+  },
+
+  clarificationActionWrap: {
+    display: "flex",
+    flexDirection: "column" as const,
+    alignItems: "center",
+    gap: "6px",
+    flexShrink: 0,
+    "@media (max-width: 680px)": {
+      width: "100%",
+    },
+  },
+
+  clarificationMeta: {
+    fontSize: "0.72rem",
+    fontWeight: 600,
+    color: "#64748B",
+    whiteSpace: "nowrap" as const,
+  },
+
   teamLink: {
     display: "inline-flex",
     alignItems: "center",
